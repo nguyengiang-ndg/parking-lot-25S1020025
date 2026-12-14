@@ -50,3 +50,12 @@ if __name__ == "__main__":
     gui_xe("75F1-6789", "xe_may", 9)
     assert xem_bai_xe() == 1
     bai_xe.clear()
+
+    assert lay_xe("75A-99999", 12) == -1
+    gui_xe("75A-12345", "o_to", 8)
+    gui_xe("75F1-6789", "xe_may", 9)
+    assert lay_xe("75A-12345", 7) == -1
+    assert len(bai_xe) == 2
+    assert lay_xe("75F1-6789", 11) == 3000
+    assert lay_xe("75A-12345", 12) == 32000
+    assert len(bai_xe) == 0
