@@ -15,17 +15,26 @@ def gui_xe(bien_so, loai, gio_vao):
     return True
 
 def xem_bai_xe():
-    pass
+    for xe in bai_xe:
+        print(f"Biển số: {xe['bien_so']} - Loại: {xe['loai']} - Giờ vào: {xe['gio_vao']}h")
+    return SUC_CHUA - len(bai_xe)
 
 def lay_xe(bien_so, gio_ra):
     pass
 
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
+
     assert gui_xe("75A-12345", "o_to", 8) is True
     assert gui_xe("75F1-6789", "xe_may", 9) is True
     assert gui_xe("75A-12345", "o_to", 10) is False
     assert gui_xe("75B-99999", "xe_dap", 10) is False
     assert gui_xe("75G1-1111", "xe_may", 10) is True
     assert gui_xe("75H1-2222", "xe_may", 11) is False
+    bai_xe.clear()
+
+    assert xem_bai_xe() == 3
+    gui_xe("75A-12345", "o_to", 8)
+    gui_xe("75F1-6789", "xe_may", 9)
+    assert xem_bai_xe() == 1
     bai_xe.clear()
