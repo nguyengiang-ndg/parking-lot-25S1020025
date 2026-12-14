@@ -20,7 +20,19 @@ def xem_bai_xe():
     return SUC_CHUA - len(bai_xe)
 
 def lay_xe(bien_so, gio_ra):
-    pass
+    if not (0 <= gio_ra <= 23):
+        return -1
+    for xe in bai_xe:
+        if xe["bien_so"] == bien_so:
+            if gio_ra < xe["gio_vao"]:
+                return -1
+            so_gio = gio_ra - xe["gio_vao"]
+            phi = GIA_CO_BAN[xe["loai"]]
+            if so_gio > 2:
+                phi += (so_gio - 2) * PHI_MOI_GIO
+            bai_xe.remove(xe)
+            return phi
+    return -1
 
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
@@ -38,3 +50,12 @@ if __name__ == "__main__":
     gui_xe("75F1-6789", "xe_may", 9)
     assert xem_bai_xe() == 1
     bai_xe.clear()
+
+    assert lay_xe("75A-99999", 12) == -1
+    gui_xe("75A-12345", "o_to", 8)
+    gui_xe("75F1-6789", "xe_may", 9)
+    assert lay_xe("75A-12345", 7) == -1
+    assert len(bai_xe) == 2
+    assert lay_xe("75F1-6789", 11) == 3000
+    assert lay_xe("75A-12345", 12) == 32000
+    assert len(bai_xe) == 0
